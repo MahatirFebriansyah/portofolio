@@ -6,6 +6,7 @@
 
   .grid-3 {
     gap: 1rem;
+    grid-template-columns: repeat(2, 1fr); /* ✅ Tambahan */
   }
 
   .skills-right ul li {
@@ -57,7 +58,6 @@
   .nav-active {
     transform: translateX(0);
   }
-  /* End of Navigation */
 
   :root {
     --sectionPadding: 4rem 0;
@@ -121,5 +121,10 @@
 
   .pre-title {
     font-size: 0.7rem;
+  }
+
+  /* ✅ Tambahan supaya portfolio jadi satu-satu */
+  .grid-3 {
+    grid-template-columns: 1fr;
   }
 }
