@@ -198,8 +198,13 @@
   }
 
   .contact-card,
-  .contact-form {
+  .contact-form,
+  .experience-card {
     padding: 1.4rem;
+  }
+
+  .experience-card h4 {
+    font-size: 1.15rem;
   }
 
   .footer-inner {
