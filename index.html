@@ -1,932 +1,1770 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portofolio Mahatir Febriansyah — Informatics Professional berfokus pada Web Development, UI/UX Design, dan Data Analysis."
+    />
+    <title>Mahatir Febriansyah — Web Development, UI/UX &amp; Data Analysis</title>
+
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235b50f6'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%23ffffff'%3EMF%3C/text%3E%3C/svg%3E"
+    />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flash -->
+    <script>
+      (function () {
+        if (localStorage.getItem("theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
+
     <link rel="stylesheet" href="styles/style.css" />
     <link rel="stylesheet" href="styles/responsive.css" />
-    <title>Mahatir Febriansyah - Portofilio</title>
   </head>
   <body>
-    <header>
-      <div class="main-container">
-        <div class="nav">
-          <div class="logo">
-            <a href="/">MF</a>
-          </div>
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-          <nav>
-            <ul>
-              <li><a href="#services">Services</a></li>
-              <li><a href="#portfolios">Portfolio</a></li>
-              <li><a href="#skills">Skills</a></li>
-              <li><a href="#contact">Contact</a></li>
-              <li>
-                <a
-                  href="./CV_Mahatir Febriansyah.pdf"
-                  target="_blank"
-                >
-                  <button class="btn">Resume</button>
-                </a>
-              </li>
-            </ul>
-          </nav>
+    <!-- Navigation -->
+    <header class="site-header" id="siteHeader">
+      <div class="main-container nav-wrapper">
+        <a href="#hero" class="logo" aria-label="Mahatir Febriansyah Home">
+          <span class="logo-mark">MF</span>
+          <span class="logo-dot">.</span>
+        </a>
 
-          <div class="burger">
-            <div class="line-1"></div>
-            <div class="line-2"></div>
-            <div class="line-3"></div>
+        <nav class="nav-menu" id="navMenu" aria-label="Navigasi Utama">
+          <ul>
+            <li><a href="#hero" class="nav-link active">Beranda</a></li>
+            <li><a href="#services" class="nav-link">Layanan</a></li>
+            <li><a href="#portfolios" class="nav-link">Portofolio</a></li>
+            <li><a href="#skills" class="nav-link">Keahlian</a></li>
+            <li><a href="#contact" class="nav-link">Kontak</a></li>
+          </ul>
+          <div class="nav-mobile-cta">
+            <a
+              href="./CV_Mahatir Febriansyah.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-full"
+            >
+              Unduh Resume
+            </a>
           </div>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="icon-btn theme-toggle"
+            id="themeToggle"
+            aria-label="Ubah tema terang atau gelap"
+            title="Ganti tema"
+          >
+            <svg
+              class="icon-sun"
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <svg
+              class="icon-moon"
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+
+          <a
+            href="./CV_Mahatir Febriansyah.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline nav-resume-btn"
+          >
+            <span>Resume</span>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" />
+            </svg>
+          </a>
+
+          <button
+            type="button"
+            class="burger"
+            id="burgerBtn"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+            aria-controls="navMenu"
+          >
+            <span class="line-1"></span>
+            <span class="line-2"></span>
+            <span class="line-3"></span>
+          </button>
         </div>
-
-        <section id="hero">
-          <div class="hero-left">
-            <h3 class="pre-title">My name is</h3>
-            <h1 class="hero-name">Mahatir <span>Febriansyah</span></h1>
-            <p>
-              Informatics Professional yang berfokus pada UI/UX Design, Web Development, dan Data Analysis. Berpengalaman merancang antarmuka pengguna yang intuitif, membangun aplikasi web yang responsif, serta mengolah data menggunakan SQL dan Power BI untuk menghasilkan insight yang mendukung pengambilan keputusan berbasis data.
-            </p>
-          </div>
-
-          <div class="hero-right">
-            <div class="circle">
-              <img
-                src="./images/portfolios/belajar.png"
-                alt="Person Standing"
-              />
-            </div>
-          </div>
-        </section>
       </div>
     </header>
-    <section id="services">
-      <div class="services main-container">
-        <h3 class="pre-title">Services</h3>
-        <h1 class="section-title services-title">Specialized In</h1>
+    <div class="nav-backdrop" id="navBackdrop" aria-hidden="true"></div>
 
-        <div class="grid-5">
-          <div class="service">
-            <div class="service-icon">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  d="M16.896 10l-4.896-8-4.896 8-7.104-4 3 11v5h18v-5l3-11-7.104 4zm-11.896 10v-2h14v2h-14zm14.2-4h-14.4l-1.612-5.909 4.615 2.598 4.197-6.857 4.197 6.857 4.615-2.598-1.612 5.909z"
-                />
-              </svg>
+    <main>
+      <!-- Hero Section -->
+      <section id="hero" class="hero-section">
+        <div class="hero-bg-grid" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+
+        <div class="main-container hero-grid">
+          <div class="hero-left reveal">
+            <div class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Available for Full-Time, Internship &amp; Freelance</span>
             </div>
-            <h4>UI/UX Design</h4>
-            <p>
-              Wujudkan produk digital impian Anda menjadi kenyataan. Untuk
-              platform apa pun yang Anda pertimbangkan.
+
+            <p class="hero-greeting">Halo, saya</p>
+            <h1 class="hero-name">
+              Mahatir <span class="gradient-text">Febriansyah</span>
+            </h1>
+            <p class="hero-role">
+              Web Developer · UI/UX Designer · Data Analyst
+            </p>
+
+            <p class="hero-desc">
+              Informatics Professional lulusan Universitas Gunadarma yang
+              berfokus pada Web Development, UI/UX Design, dan Data Analysis.
+              Berpengalaman merancang antarmuka pengguna yang intuitif,
+              membangun aplikasi web yang responsif, serta mengolah data
+              menggunakan SQL dan Power BI untuk menghasilkan insight berbasis
+              data.
+            </p>
+
+            <div class="hero-cta">
+              <a href="#portfolios" class="btn btn-primary">
+                <span>Lihat 14 Portofolio</span>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+              <a
+                href="./CV_Mahatir Febriansyah.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" x2="12" y1="15" y2="3" />
+                </svg>
+                <span>Unduh CV</span>
+              </a>
+            </div>
+
+            <div class="hero-stats">
+              <div class="stat-item">
+                <span class="stat-value">14</span>
+                <span class="stat-label">Proyek Portofolio</span>
+              </div>
+              <div class="stat-divider" aria-hidden="true"></div>
+              <div class="stat-item">
+                <span class="stat-value">3.79</span>
+                <span class="stat-label">IPK Informatika</span>
+              </div>
+              <div class="stat-divider" aria-hidden="true"></div>
+              <div class="stat-item">
+                <span class="stat-value">BNSP</span>
+                <span class="stat-label">Certified Web Dev</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-right reveal">
+            <div class="hero-portrait-stage">
+              <div class="portrait-ring">
+                <div class="portrait-frame">
+                  <img
+                    src="./images/portfolios/belajar.png"
+                    alt="Mahatir Febriansyah"
+                  />
+                </div>
+              </div>
+
+              <div class="floating-badge badge-top">
+                <span class="badge-icon badge-icon-indigo">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="16 18 22 12 16 6" />
+                    <polyline points="8 6 2 12 8 18" />
+                  </svg>
+                </span>
+                <div>
+                  <strong>Web &amp; UI/UX</strong>
+                  <span>PHP · Laravel · Figma</span>
+                </div>
+              </div>
+
+              <div class="floating-badge badge-bottom">
+                <span class="badge-icon badge-icon-sky">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M3 3v18h18" />
+                    <path d="m19 9-5 5-4-4-3 3" />
+                  </svg>
+                </span>
+                <div>
+                  <strong>Data Analysis</strong>
+                  <span>SQL · PostgreSQL · Power BI</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Section -->
+      <section id="services" class="section section-alt">
+        <div class="main-container">
+          <div class="section-header section-header-center reveal">
+            <span class="pre-title">01 / Services</span>
+            <h2 class="section-title">Specialized In</h2>
+            <p class="section-subtitle">
+              Memadukan desain antarmuka, rekayasa aplikasi web, dan analisis
+              data untuk membangun solusi digital yang berdampak.
             </p>
           </div>
 
-          <div class="service">
-            <div class="service-icon">
-              <svg
-                width="24"
-                height="24"
-                xmlns="http://www.w3.org/2000/svg"
-                fill-rule="evenodd"
-                clip-rule="evenodd"
-              >
-                <path
-                  d="M12 0c6.623 0 12 5.377 12 12s-5.377 12-12 12-12-5.377-12-12 5.377-12 12-12m2.557 16h-5.115c.546 2.46 1.441 4.114 2.558 5.744 1.194-1.741 2.041-3.41 2.557-5.744m-7.157 0h-4.567c1.236 2.825 3.704 4.972 6.755 5.716-1.048-1.733-1.783-3.658-2.188-5.716m13.767 0h-4.567c-.391 1.988-1.095 3.887-2.175 5.694 3.012-.763 5.517-2.895 6.742-5.694m-14.005-6h-4.962c-.267 1.313-.267 2.685 0 4h4.915c-.119-1.329-.101-2.672.047-4m7.661 0h-5.647c-.165 1.326-.185 2.672-.053 4h5.753c.133-1.328.111-2.673-.053-4m6.977 0h-4.963c.148 1.328.166 2.671.048 4h4.915c.26-1.285.273-2.648 0-4m-12.156-7.729c-3.077.732-5.567 2.886-6.811 5.729h4.653c.435-2.042 1.178-3.985 2.158-5.729m2.355-.048c-1.089 1.77-1.91 3.453-2.463 5.777h4.927c-.534-2.246-1.337-3.948-2.464-5.777m2.368.069c1.013 1.812 1.733 3.76 2.146 5.708h4.654c-1.232-2.816-3.762-4.958-6.8-5.708"
-                />
-              </svg>
+          <div class="services-grid">
+            <article class="service-card reveal">
+              <div class="service-icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect width="7" height="7" x="3" y="3" rx="1" />
+                  <rect width="7" height="7" x="14" y="3" rx="1" />
+                  <rect width="7" height="7" x="14" y="14" rx="1" />
+                  <rect width="7" height="7" x="3" y="14" rx="1" />
+                </svg>
+              </div>
+              <h3>UI/UX Design</h3>
+              <p>
+                Wujudkan produk digital impian Anda menjadi kenyataan dengan
+                antarmuka yang modern, bersih, dan intuitif untuk berbagai
+                platform web maupun mobile.
+              </p>
+              <div class="service-chips">
+                <span>Figma</span>
+                <span>Wireframing</span>
+                <span>Prototyping</span>
+              </div>
+            </article>
+
+            <article class="service-card reveal">
+              <div class="service-icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+              </div>
+              <h3>Web Development</h3>
+              <p>
+                Membangun dan mengelola aplikasi web yang responsif, aman, dan
+                terstruktur—mulai dari landing page hingga sistem informasi
+                internal berbasis database.
+              </p>
+              <div class="service-chips">
+                <span>PHP &amp; Laravel</span>
+                <span>CodeIgniter 3</span>
+                <span>JavaScript</span>
+                <span>MySQL</span>
+              </div>
+            </article>
+
+            <article class="service-card reveal">
+              <div class="service-icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 3v18h18" />
+                  <rect width="4" height="7" x="7" y="10" rx="1" />
+                  <rect width="4" height="12" x="15" y="5" rx="1" />
+                </svg>
+              </div>
+              <h3>Data Analyst</h3>
+              <p>
+                Mengolah dataset menjadi insight yang bermakna melalui query SQL
+                dan visualisasi dashboard interaktif guna mendukung pengambilan
+                keputusan berbasis data.
+              </p>
+              <div class="service-chips">
+                <span>PostgreSQL</span>
+                <span>Power BI</span>
+                <span>Data Viz</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Portfolios Section -->
+      <section id="portfolios" class="section">
+        <div class="main-container">
+          <div class="section-header-row reveal">
+            <div class="section-header">
+              <span class="pre-title">02 / My Works</span>
+              <h2 class="section-title">Featured Portfolios</h2>
             </div>
-            <h4>Web Development</h4>
-            <p>
-              Buat dan kelola situs web Anda dan juga jaga kinerja dan kapasitas
-              lalu lintasnya.
+
+            <div
+              class="filter-bar"
+              role="tablist"
+              aria-label="Filter kategori portofolio"
+            >
+              <button
+                type="button"
+                class="filter-btn active"
+                data-filter="all"
+                role="tab"
+                aria-selected="true"
+              >
+                Semua <span class="filter-count">14</span>
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="web"
+                role="tab"
+                aria-selected="false"
+              >
+                Web Dev <span class="filter-count">8</span>
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="uiux"
+                role="tab"
+                aria-selected="false"
+              >
+                UI/UX Design <span class="filter-count">5</span>
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="data"
+                role="tab"
+                aria-selected="false"
+              >
+                Data Analyst <span class="filter-count">1</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="portfolio-grid" id="portfolioGrid">
+            <!-- 1. Kelurahan Cipedak (porto9) -->
+            <article
+              class="portfolio-card reveal"
+              data-category="web"
+              data-category-label="Web Development"
+              data-title="Website Internal Surat Menyurat Kelurahan Cipedak"
+              data-cover="./images/portfolios/porto9/porto9.png"
+              data-tags="PHP,CSS,JavaScript,MySQL"
+              data-link="https://github.com/MahatirFebriansyah/kelurahan/"
+              data-link-label="Lihat di GitHub"
+              data-description="Membangun sistem internal surat menyurat Kelurahan Cipedak dengan fitur pengelolaan disposisi surat masuk dan keluar antar divisi (Admin, Lurah, Sekretaris, Kepala Seksi) serta rekapitulasi data untuk meningkatkan efisiensi administrasi."
+              data-gallery="./images/portfolios/porto9/isi_porto9.png,./images/portfolios/porto9/isi_porto9_2.png,./images/portfolios/porto9/isi_porto9_3.png,./images/portfolios/porto9/isi_porto9_4.png,./images/portfolios/porto9/isi_porto9_5.png"
+            >
+              <div class="portfolio-cover">
+                <img
+                  src="./images/portfolios/porto9/porto9.png"
+                  alt="Website Internal Surat Menyurat Kelurahan Cipedak"
+                  loading="lazy"
+                />
+                <span class="gallery-pill">6 Foto</span>
+                <div class="portfolio-overlay">
+                  <button type="button" class="overlay-btn overlay-btn-primary js-open-modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <span>Detail &amp; Galeri</span>
+                  </button>
+                  <a
+                    href="https://github.com/MahatirFebriansyah/kelurahan/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="overlay-btn"
+                  >
+                    <span>GitHub</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  </a>
+                </div>
+              </div>
+              <div class="portfolio-info">
+                <div class="portfolio-meta">
+                  <span class="portfolio-cat">Web Dev</span>
+                  <a
+                    href="https://github.com/MahatirFebriansyah/kelurahan/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="portfolio-ext"
+                    aria-label="Repository Kelurahan Cipedak"
+                    title="Buka GitHub"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  </a>
+                </div>
+                <h3 class="portfolio-title">
+                  Website Internal Surat Menyurat Kelurahan Cipedak
+                </h3>
+                <p class="portfolio-desc">
+                  Sistem internal surat menyurat dengan fitur disposisi surat
+                  masuk &amp; keluar terintegrasi serta rekapitulasi administrasi.
+                </p>
+                <div class="portfolio-footer">
+                  <div class="portfolio-tags">
+                    <span>PHP</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                    <span>MySQL</span>
+                  </div>
+                  <button type="button" class="card-detail-link js-open-modal">
+                    Lihat Detail &rarr;
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2. Presensi Sekolah (porto14) -->
+            <article
+              class="portfolio-card reveal"
+              data-category="web"
+              data-category-label="Web & IoT System"
+              data-title="Website Presensi Sekolah SMP Yaspen Tugu Ibu 1 Depok"
+              data-cover="./images/portfolios/porto14/porto14.png"
+              data-tags="PHP,CSS,JavaScript,MySQL,IoT"
+              data-link=""
+              data-link-label=""
+              data-description="Sistem presensi siswa berbasis IoT (ESP32, RFID RC522, dan sensor fingerprint) terintegrasi dengan website monitoring SMP Yaspen Tugu Ibu 1 Depok untuk pengelolaan data siswa, rekap kehadiran real-time, serta notifikasi WhatsApp otomatis kepada orang tua."
+              data-gallery="./images/portfolios/porto14/isi_porto14.png,./images/portfolios/porto14/isi_porto14_1.png,./images/portfolios/porto14/isi_porto14_2.png,./images/portfolios/porto14/isi_porto14_3.png"
+            >
+              <div class="portfolio-cover">
+                <img
+                  src="./images/portfolios/porto14/porto14.png"
+                  alt="Website Presensi Sekolah SMP Yaspen Tugu Ibu 1 Depok"
+                  loading="lazy"
+                />
+                <span class="gallery-pill">5 Foto</span>
+                <div class="portfolio-overlay">
+                  <button type="button" class="overlay-btn overlay-btn-primary js-open-modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <span>Detail &amp; Galeri</span>
+                  </button>
+                </div>
+              </div>
+              <div class="portfolio-info">
+                <div class="portfolio-meta">
+                  <span class="portfolio-cat">Web &amp; IoT</span>
+                  <button
+                    type="button"
+                    class="portfolio-ext js-open-modal"
+                    aria-label="Preview Website Presensi Sekolah"
+                    title="Lihat galeri"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                  </button>
+                </div>
+                <h3 class="portfolio-title">Website Presensi Sekolah</h3>
+                <p class="portfolio-desc">
+                  Website monitoring presensi berbasis IoT (RFID &amp;
+                  fingerprint) di SMP Yaspen Tugu Ibu 1 Depok lengkap dengan
+                  notifikasi WhatsApp ke orang tua.
+                </p>
+                <div class="portfolio-footer">
+                  <div class="portfolio-tags">
+                    <span>PHP</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                    <span>MySQL</span>
+                  </div>
+                  <button type="button" class="card-detail-link js-open-modal">
+                    Lihat Detail &rarr;
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 3. Website Inventory Cafe (porto13) -->
+            <article
+              class="portfolio-card reveal"
+              data-category="web"
+              data-category-label="Web Development"
+              data-title="Website Inventory Cafe"
+              data-cover="./images/portfolios/porto13/porto13.png"
+              data-tags="PHP,CodeIgniter 3,MySQL"
+              data-link=""
+              data-link-label=""
+              data-description="Membangun website inventory kafe menggunakan PHP dan framework CodeIgniter 3 untuk mengelola data barang, stok bahan, serta daftar produk secara terstruktur dan efisien."
+              data-gallery="./images/portfolios/porto13/isi_porto13.png,./images/portfolios/porto13/isi_porto13_1.png,./images/portfolios/porto13/isi_porto13_2.png"
+            >
+              <div class="portfolio-cover">
+                <img
+                  src="./images/portfolios/porto13/porto13.png"
+                  alt="Website Inventory Cafe"
+                  loading="lazy"
+                />
+                <span class="gallery-pill">4 Foto</span>
+                <div class="portfolio-overlay">
+                  <button type="button" class="overlay-btn overlay-btn-primary js-open-modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <span>Detail &amp; Galeri</span>
+                  </button>
+                </div>
+              </div>
+              <div class="portfolio-info">
+                <div class="portfolio-meta">
+                  <span class="portfolio-cat">Web Dev</span>
+                  <button
+                    type="button"
+                    class="portfolio-ext js-open-modal"
+                    aria-label="Preview Website Inventory Cafe"
+                    title="Lihat galeri"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                  </button>
+                </div>
+                <h3 class="portfolio-title">Website Inventory Cafe</h3>
+                <p class="portfolio-desc">
+                  Aplikasi web manajemen inventaris kafe untuk mengelola data
+                  barang dan stok produk secara terstruktur dengan CodeIgniter 3.
+                </p>
+                <div class="portfolio-footer">
+                  <div class="portfolio-tags">
+                    <span>PHP</span>
+                    <span>CodeIgniter 3</span>
+                    <span>MySQL</span>
+                  </div>
+                  <button type="button" class="card-detail-link js-open-modal">
+                    Lihat Detail &rarr;
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 4. E-Commerce Dashboard (porto10) -->
+            <article
+              class="portfolio-card reveal"
+              data-category="data"
+              data-category-label="Data Analysis & BI"
+              data-title="E-Commerce Sales Dashboard"
+              data-cover="./images/portfolios/porto10/porto10.png"
+              data-tags="PostgreSQL,Power BI,Data Viz"
+              data-link=""
+              data-link-label=""
+              data-description="Mengolah dataset transaksi e-commerce menggunakan PostgreSQL (JOIN, GROUP BY, SUM, COUNT) dan membangun dashboard analitik interaktif di Power BI untuk menganalisis total revenue, tren penjualan bulanan, distribusi status order, pelanggan teratas, dan sebaran lokasi."
+              data-gallery=""
+            >
+              <div class="portfolio-cover">
+                <img
+                  src="./images/portfolios/porto10/porto10.png"
+                  alt="E-Commerce Sales Dashboard Power BI"
+                  loading="lazy"
+                />
+                <div class="portfolio-overlay">
+                  <button type="button" class="overlay-btn overlay-btn-primary js-open-modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <span>Lihat Dashboard</span>
+                  </button>
+                </div>
+              </div>
+              <div class="portfolio-info">
+                <div class="portfolio-meta">
+                  <span class="portfolio-cat">Data Analyst</span>
+                  <button
+                    type="button"
+                    class="portfolio-ext js-open-modal"
+                    aria-label="Preview E-Commerce Sales Dashboard"
+                    title="Lihat detail"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                  </button>
+                </div>
+                <h3 class="portfolio-title">E-Commerce Sales Dashboard</h3>
+                <p class="portfolio-desc">
+                  Pengolahan dataset e-commerce dengan PostgreSQL dan dashboard
+                  interaktif Power BI untuk analisis revenue, perilaku pelanggan,
+                  dan tren penjualan.
+                </p>
+                <div class="portfolio-footer">
+                  <div class="portfolio-tags">
+                    <span>PostgreSQL</span>
+                    <span>Power BI</span>
+                  </div>
+                  <button type="button" class="card-detail-link js-open-modal">
+                    Lihat Detail &rarr;
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 5. Website Menu Cafe (porto4) -->
+            <article
+              class="portfolio-card reveal"
+              data-category="web"
+              data-category-label="Web Development"
+              data-title="Website Menu Cafe (Senja Cafe)"
+              data-cover="./images/portfolios/porto4/porto4.png"
+              data-tags="HTML,CSS"
+              data-link="https://mahatirfebriansyah.github.io/senjacafe/"
+              data-link-label="Lihat Live Demo"
+              data-description="Membangun website kafe (Senja Cafe) yang menyajikan menu makanan dan minuman serta informasi tempat secara terstruktur untuk meningkatkan pengalaman pengguna dalam memperoleh informasi."
+              data-gallery="./images/portfolios/porto4/isi_porto4.png,./images/portfolios/porto4/isi_porto4_1.png,./images/portfolios/porto4/isi_porto4_2.png,./images/portfolios/porto4/isi_porto4_3.png"
+            >
+              <div class="portfolio-cover">
+                <img
+                  src="./images/portfolios/porto4/porto4.png"
+                  alt="Website Menu Senja Cafe"
+                  loading="lazy"
+                />
+                <span class="gallery-pill">5 Foto</span>
+                <div class="portfolio-overlay">
+                  <button type="button" class="overlay-btn overlay-btn-primary js-open-modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <span>Detail &amp; Galeri</span>
+                  </button>
+                  <a
+                    href="https://mahatirfebriansyah.github.io/senjacafe/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="overlay-btn"
+                  >
+                    <span>Live Demo</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  </a>
+                </div>
+              </div>
+              <div class="portfolio-info">
+                <div class="portfolio-meta">
+                  <span class="portfolio-cat">Web Dev</span>
+                  <a
+                    href="https://mahatirfebriansyah.github.io/senjacafe/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="portfolio-ext"
+                    aria-label="Live Demo Senja Cafe"
+                    title="Buka Live Demo"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  </a>
+                </div>
+                <h3 class="portfolio-title">Website Menu Cafe</h3>
+                <p class="portfolio-desc">
+                  Website kafe yang menyajikan menu makanan, minuman, serta
+                  informasi tempat secara terstruktur dan nyaman dilihat.
+                </p>
+                <div class="portfolio-footer">
+                  <div class="portfolio-tags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                  </div>
+                  <button type="button" class="card-detail-link js-open-modal">
+                    Lihat Detail &rarr;
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 6. Website Profile Company (porto5) -->
+            <article
+              class="portfolio-card reveal"
+              data-category="web"
+              data-category-label="Web Development"
+              data-title="Website Company Profile"
+              data-cover="./images/portfolios/porto5/porto5.png"
+              data-tags="HTML,CSS,Bootstrap"
+              data-link="https://mahatirfebriansyah.github.io/CompanyProfile.github.io/"
+              data-link-label="Lihat Live Demo"
+              data-description="Mengembangkan website company profile yang responsif untuk menampilkan informasi perusahaan serta layanan yang disediakan secara profesional dan mudah diakses di berbagai perangkat."
+              data-gallery="./images/portfolios/porto5/isi_porto5.png,./images/portfolios/porto5/isi_porto5_1.png"
+            >
+              <div class="portfolio-cover">
+                <img
+                  src="./images/portfolios/porto5/porto5.png"
+                  alt="Website Company Profile"
+                  loading="lazy"
+                />
+                <span class="gallery-pill">3 Foto</span>
+                <div class="portfolio-overlay">
+                  <button type="button" class="overlay-btn overlay-btn-primary js-open-modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <span>Detail &amp; Galeri</span>
+                  </button>
+                  <a
+                    href="https://mahatirfebriansyah.github.io/CompanyProfile.github.io/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="overlay-btn"
+                  >
+                    <span>Live Demo</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  </a>
+                </div>
+              </div>
+              <div class="portfolio-info">
+                <div class="portfolio-meta">
+                  <span class="portfolio-cat">Web Dev</span>
+                  <a
+                    href="https://mahatirfebriansyah.github.io/CompanyProfile.github.io/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="portfolio-ext"
+                    aria-label="Live Demo Company Profile"
+                    title="Buka Live Demo"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  </a>
+                </div>
+                <h3 class="portfolio-title">Website Company Profile</h3>
+                <p class="portfolio-desc">
+                  Website profil perusahaan responsif dengan Bootstrap untuk
+                  menampilkan informasi brand dan layanan secara profesional.
+                </p>
+                <div class="portfolio-footer">
+                  <div class="portfolio-tags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>Bootstrap</span>
+                  </div>
+                  <button type="button" class="card-detail-link js-open-modal">
+                    Lihat Detail &rarr;
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 7. Website Dashboard Rumah Sakit (porto6) -->
+            <article
+              class="portfolio-card reveal"
+              data-category="web"
+              data-category-label="Web Development"
+              data-title="Website Dashboard Rumah Sakit"
+              data-cover="./images/portfolios/porto6/porto6.png"
+              data-tags="Laravel,React JS,Tailwind CSS,SQL"
+              data-link="https://github.com/MahatirFebriansyah/CRUD"
+              data-link-label="Lihat di GitHub"
+              data-description="Membangun website dashboard persediaan alat rumah sakit yang menampilkan informasi ketersediaan alat medis serta dilengkapi fitur CRUD lengkap untuk pengelolaan data secara efisien."
+              data-gallery="./images/portfolios/porto6/isi_porto6.png,./images/portfolios/porto6/isi_porto6_1.png,./images/portfolios/porto6/isi_porto6_2.png"
+            >
+              <div class="portfolio-cover">
+                <img
+                  src="./images/portfolios/porto6/porto6.png"
+                  alt="Website Dashboard Rumah Sakit"
+                  loading="lazy"
+                />
+                <span class="gallery-pill">4 Foto</span>
+                <div class="portfolio-overlay">
+                  <button type="button" class="overlay-btn overlay-btn-primary js-open-modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <span>Detail &amp; Galeri</span>
+                  </button>
+                  <a
+                    href="https://github.com/MahatirFebriansyah/CRUD"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="overlay-btn"
+                  >
+                    <span>GitHub</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  </a>
+                </div>
+              </div>
+              <div class="portfolio-info">
+                <div class="portfolio-meta">
+                  <span class="portfolio-cat">Web Dev</span>
+                  <a
+                    href="https://github.com/MahatirFebriansyah/CRUD"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="portfolio-ext"
+                    aria-label="GitHub Dashboard Rumah Sakit"
+                    title="Buka GitHub"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  </a>
+                </div>
+                <h3 class="portfolio-title">Website Dashboard Rumah Sakit</h3>
+                <p class="portfolio-desc">
+                  Dashboard persediaan alat medis rumah sakit dilengkapi fitur
+                  CRUD lengkap untuk pengelolaan inventaris secara efisien.
+                </p>
+                <div class="portfolio-footer">
+                  <div class="portfolio-tags">
+                    <span>Laravel</span>
+                    <span>React JS</span>
+                    <span>SQL</span>
+                  </div>
+                  <button type="button" class="card-detail-link js-open-modal">
+                    Lihat Detail &rarr;
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 8. Website Profil Kota Bandung (porto7) -->
+            <article
+              class="portfolio-card reveal"
+              data-category="web"
+              data-category-label="Web Development"
+              data-title="Website Profil Kota Bandung"
+              data-cover="./images/portfolios/porto7/porto7.png"
+              data-tags="HTML,CSS,JavaScript"
+              data-link=""
+              data-link-label=""
+              data-description="Proyek akhir kelas Dicoding (Belajar Dasar Pemrograman Web): website statis bertema profil Kota Bandung yang menyajikan sejarah, geografis, dan destinasi wisata secara terstruktur dengan semantic HTML."
+              data-gallery="./images/portfolios/porto7/isi_porto7.png,./images/portfolios/porto7/isi_porto7_1.png"
+            >
+              <div class="portfolio-cover">
+                <img
+                  src="./images/portfolios/porto7/porto7.png"
+                  alt="Website Profil Kota Bandung"
+                  loading="lazy"
+                />
+                <span class="gallery-pill">3 Foto</span>
+                <div class="portfolio-overlay">
+                  <button type="button" class="overlay-btn overlay-btn-primary js-open-modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <span>Detail &amp; Galeri</span>
+                  </button>
+                </div>
+              </div>
+              <div class="portfolio-info">
+                <div class="portfolio-meta">
+                  <span class="portfolio-cat">Web Dev</span>
+                  <button
+                    type="button"
+                    class="portfolio-ext js-open-modal"
+                    aria-label="Preview Website Profil Kota Bandung"
+                    title="Lihat galeri"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                  </button>
+                </div>
+                <h3 class="portfolio-title">Website Profil Kota Bandung</h3>
+                <p class="portfolio-desc">
+                  Website statis berisi sejarah, letak geografis, dan destinasi
+                  wisata Kota Bandung dengan struktur semantic HTML responsif.
+                </p>
+                <div class="portfolio-footer">
+                  <div class="portfolio-tags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                  </div>
+                  <button type="button" class="card-detail-link js-open-modal">
+                    Lihat Detail &rarr;
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 9. Website Penjualan Produk (porto8) -->
+            <article
+              class="portfolio-card reveal"
+              data-category="web"
+              data-category-label="Web Development"
+              data-title="Website Penjualan Produk"
+              data-cover="./images/portfolios/porto8/porto8.png"
+              data-tags="HTML,CSS,JavaScript"
+              data-link=""
+              data-link-label=""
+              data-description="Membangun website penjualan produk yang menyajikan informasi toko dan katalog produk secara terstruktur, serta menyediakan integrasi pemesanan langsung melalui WhatsApp untuk mempermudah transaksi pelanggan."
+              data-gallery="./images/portfolios/porto8/isi_porto8.png,./images/portfolios/porto8/isi_porto8_1.png"
+            >
+              <div class="portfolio-cover">
+                <img
+                  src="./images/portfolios/porto8/porto8.png"
+                  alt="Website Penjualan Produk"
+                  loading="lazy"
+                />
+                <span class="gallery-pill">3 Foto</span>
+                <div class="portfolio-overlay">
+                  <button type="button" class="overlay-btn overlay-btn-primary js-open-modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <span>Detail &amp; Galeri</span>
+                  </button>
+                </div>
+              </div>
+              <div class="portfolio-info">
+                <div class="portfolio-meta">
+                  <span class="portfolio-cat">Web Dev</span>
+                  <button
+                    type="button"
+                    class="portfolio-ext js-open-modal"
+                    aria-label="Preview Website Penjualan Produk"
+                    title="Lihat galeri"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+                  </button>
+                </div>
+                <h3 class="portfolio-title">Website Penjualan Produk</h3>
+                <p class="portfolio-desc">
+                  Website katalog toko online terstruktur dengan fitur integrasi
+                  pemesanan langsung melalui WhatsApp.
+                </p>
+                <div class="portfolio-footer">
+                  <div class="portfolio-tags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                  </div>
+                  <button type="button" class="card-detail-link js-open-modal">
+                    Lihat Detail &rarr;
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 10. Desain Aplikasi Transportasi (porto1) -->
+            <article
+              class="portfolio-card reveal"
+              data-category="uiux"
+              data-category-label="UI/UX Design"
+              data-title="Desain Aplikasi Transportasi (AO Shuttle)"
+              data-cover="./images/portfolios/porto1/porto.png"
+              data-tags="Figma,Mobile UI,Prototyping"
+              data-link="https://www.figma.com/proto/mpHWoltkHRxMmXA3URW5ep/ujianIMK?node-id=52-3&t=T38jfOYydpTmXlVv-1"
+              data-link-label="Buka Figma Prototype"
+              data-description="Aplikasi AO Shuttle adalah platform digital yang dirancang untuk mempermudah pengguna memesan layanan transportasi shuttle secara praktis dan efisien. Pengguna dapat memilih rute perjalanan, menentukan jadwal keberangkatan, serta memesan kursi langsung dari perangkat mobile."
+              data-gallery="./images/portfolios/porto1/isi_porto1.png,./images/portfolios/porto1/isi_porto1_1.png,./images/portfolios/porto1/isi_porto1_2.png"
+            >
+              <div class="portfolio-cover">
+                <img
+                  src="./images/portfolios/porto1/porto.png"
+                  alt="Desain Aplikasi Transportasi AO Shuttle"
+                  loading="lazy"
+                />
+                <span class="gallery-pill">4 Foto</span>
+                <div class="portfolio-overlay">
+                  <button type="button" class="overlay-btn overlay-btn-primary js-open-modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <span>Detail &amp; Galeri</span>
+                  </button>
+                  <a
+                    href="https://www.figma.com/proto/mpHWoltkHRxMmXA3URW5ep/ujianIMK?node-id=52-3&t=T38jfOYydpTmXlVv-1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="overlay-btn"
+                  >
+                    <span>Figma</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  </a>
+                </div>
+              </div>
+              <div class="portfolio-info">
+                <div class="portfolio-meta">
+                  <span class="portfolio-cat">UI/UX Design</span>
+                  <a
+                    href="https://www.figma.com/proto/mpHWoltkHRxMmXA3URW5ep/ujianIMK?node-id=52-3&t=T38jfOYydpTmXlVv-1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="portfolio-ext"
+                    aria-label="Figma Prototype AO Shuttle"
+                    title="Buka Figma Prototype"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  </a>
+                </div>
+                <h3 class="portfolio-title">
+                  Desain Aplikasi Transportasi (AO Shuttle)
+                </h3>
+                <p class="portfolio-desc">
+                  Desain aplikasi mobile pemesanan shuttle untuk pilih rute,
+                  jadwal keberangkatan, dan pemesanan kursi secara praktis.
+                </p>
+                <div class="portfolio-footer">
+                  <div class="portfolio-tags">
+                    <span>Figma</span>
+                    <span>Mobile UI</span>
+                  </div>
+                  <button type="button" class="card-detail-link js-open-modal">
+                    Lihat Detail &rarr;
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 11. Desain Aplikasi Sosmed (porto2) -->
+            <article
+              class="portfolio-card reveal"
+              data-category="uiux"
+              data-category-label="UI/UX Design"
+              data-title="Desain Aplikasi Sosmed (Instagram Redesign)"
+              data-cover="./images/portfolios/porto2/porto2.png"
+              data-tags="Figma,UI Redesign,User-Centered"
+              data-link="https://www.figma.com/proto/q1RDJbSmCYTF6DQIZkRg8G/Untitled?node-id=0-1&t=LhSKn0w6OhjiREQw-1"
+              data-link-label="Buka Figma Prototype"
+              data-description="Inisiatif desain ulang aplikasi Instagram yang bertujuan menghadirkan antarmuka yang lebih modern, bersih, dan mudah digunakan melalui pendekatan user-centered design."
+              data-gallery="./images/portfolios/porto2/isi_porto2.png"
+            >
+              <div class="portfolio-cover">
+                <img
+                  src="./images/portfolios/porto2/porto2.png"
+                  alt="Desain Ulang Aplikasi Sosial Media Instagram"
+                  loading="lazy"
+                />
+                <span class="gallery-pill">2 Foto</span>
+                <div class="portfolio-overlay">
+                  <button type="button" class="overlay-btn overlay-btn-primary js-open-modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <span>Detail &amp; Galeri</span>
+                  </button>
+                  <a
+                    href="https://www.figma.com/proto/q1RDJbSmCYTF6DQIZkRg8G/Untitled?node-id=0-1&t=LhSKn0w6OhjiREQw-1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="overlay-btn"
+                  >
+                    <span>Figma</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  </a>
+                </div>
+              </div>
+              <div class="portfolio-info">
+                <div class="portfolio-meta">
+                  <span class="portfolio-cat">UI/UX Design</span>
+                  <a
+                    href="https://www.figma.com/proto/q1RDJbSmCYTF6DQIZkRg8G/Untitled?node-id=0-1&t=LhSKn0w6OhjiREQw-1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="portfolio-ext"
+                    aria-label="Figma Prototype Redesign Instagram"
+                    title="Buka Figma Prototype"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  </a>
+                </div>
+                <h3 class="portfolio-title">Desain Aplikasi Sosmed</h3>
+                <p class="portfolio-desc">
+                  Redesign antarmuka aplikasi Instagram dengan pendekatan
+                  user-centered design agar lebih modern, bersih, dan nyaman.
+                </p>
+                <div class="portfolio-footer">
+                  <div class="portfolio-tags">
+                    <span>Figma</span>
+                    <span>UI Redesign</span>
+                  </div>
+                  <button type="button" class="card-detail-link js-open-modal">
+                    Lihat Detail &rarr;
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 12. Desain Aplikasi SoundHub (porto3) -->
+            <article
+              class="portfolio-card reveal"
+              data-category="uiux"
+              data-category-label="UI/UX Design"
+              data-title="Desain Aplikasi SoundHub"
+              data-cover="./images/portfolios/porto3/porto3.png"
+              data-tags="Figma,Mobile UI,E-Ticketing"
+              data-link="https://www.figma.com/proto/ZVco0e41zZQDQjhHxZjLNt/IMK-vclass?node-id=18-2&t=nC8Ld2iNBu8RuOPo-1"
+              data-link-label="Buka Figma Prototype"
+              data-description="SoundHub adalah platform digital pemesanan tiket konser secara online tanpa harus mengantre di lokasi. Dilengkapi fitur rincian acara, pencarian konser, berbagai metode pembayaran, hingga riwayat tiket."
+              data-gallery=""
+            >
+              <div class="portfolio-cover">
+                <img
+                  src="./images/portfolios/porto3/porto3.png"
+                  alt="Desain Aplikasi Tiket Konser SoundHub"
+                  loading="lazy"
+                />
+                <div class="portfolio-overlay">
+                  <button type="button" class="overlay-btn overlay-btn-primary js-open-modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <span>Detail</span>
+                  </button>
+                  <a
+                    href="https://www.figma.com/proto/ZVco0e41zZQDQjhHxZjLNt/IMK-vclass?node-id=18-2&t=nC8Ld2iNBu8RuOPo-1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="overlay-btn"
+                  >
+                    <span>Figma</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  </a>
+                </div>
+              </div>
+              <div class="portfolio-info">
+                <div class="portfolio-meta">
+                  <span class="portfolio-cat">UI/UX Design</span>
+                  <a
+                    href="https://www.figma.com/proto/ZVco0e41zZQDQjhHxZjLNt/IMK-vclass?node-id=18-2&t=nC8Ld2iNBu8RuOPo-1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="portfolio-ext"
+                    aria-label="Figma Prototype SoundHub"
+                    title="Buka Figma Prototype"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  </a>
+                </div>
+                <h3 class="portfolio-title">Desain Aplikasi SoundHub</h3>
+                <p class="portfolio-desc">
+                  Platform digital pemesanan tiket konser online lengkap dengan
+                  rincian acara, fitur pencarian, dan riwayat pembelian tiket.
+                </p>
+                <div class="portfolio-footer">
+                  <div class="portfolio-tags">
+                    <span>Figma</span>
+                    <span>Mobile UI</span>
+                  </div>
+                  <button type="button" class="card-detail-link js-open-modal">
+                    Lihat Detail &rarr;
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 13. Desain Website Chatbot JawsAI (porto11) -->
+            <article
+              class="portfolio-card reveal"
+              data-category="uiux"
+              data-category-label="UI/UX Design"
+              data-title="Desain Website Chatbot JawsAI"
+              data-cover="./images/portfolios/porto11/porto11.png"
+              data-tags="Figma,Web UI,AI Chatbot"
+              data-link="https://www.figma.com/proto/ZVco0e41zZQDQjhHxZjLNt/IMK-vclass?node-id=0-1&t=iDkl4KfStaRxqLS2-1"
+              data-link-label="Buka Figma Prototype"
+              data-description="JawsAI adalah desain website chatbot berbasis AI yang dirancang untuk memberikan informasi otomatis mengenai persyaratan pendidikan di dalam negeri maupun luar negeri secara cepat dan ramah pengguna."
+              data-gallery="./images/portfolios/porto11/isi_porto11.png,./images/portfolios/porto11/isi_porto11_1.png,./images/portfolios/porto11/isi_porto11_2.png"
+            >
+              <div class="portfolio-cover">
+                <img
+                  src="./images/portfolios/porto11/porto11.png"
+                  alt="Desain Website Chatbot JawsAI"
+                  loading="lazy"
+                />
+                <span class="gallery-pill">4 Foto</span>
+                <div class="portfolio-overlay">
+                  <button type="button" class="overlay-btn overlay-btn-primary js-open-modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <span>Detail &amp; Galeri</span>
+                  </button>
+                  <a
+                    href="https://www.figma.com/proto/ZVco0e41zZQDQjhHxZjLNt/IMK-vclass?node-id=0-1&t=iDkl4KfStaRxqLS2-1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="overlay-btn"
+                  >
+                    <span>Figma</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  </a>
+                </div>
+              </div>
+              <div class="portfolio-info">
+                <div class="portfolio-meta">
+                  <span class="portfolio-cat">UI/UX Design</span>
+                  <a
+                    href="https://www.figma.com/proto/ZVco0e41zZQDQjhHxZjLNt/IMK-vclass?node-id=0-1&t=iDkl4KfStaRxqLS2-1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="portfolio-ext"
+                    aria-label="Figma Prototype JawsAI"
+                    title="Buka Figma Prototype"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  </a>
+                </div>
+                <h3 class="portfolio-title">Desain Website Chatbot JawsAI</h3>
+                <p class="portfolio-desc">
+                  Antarmuka website chatbot berbasis AI untuk memberikan
+                  informasi syarat pendidikan dalam negeri dan luar negeri.
+                </p>
+                <div class="portfolio-footer">
+                  <div class="portfolio-tags">
+                    <span>Figma</span>
+                    <span>Web UI</span>
+                  </div>
+                  <button type="button" class="card-detail-link js-open-modal">
+                    Lihat Detail &rarr;
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 14. Desain Website Persediaan Barang (porto12) -->
+            <article
+              class="portfolio-card reveal"
+              data-category="uiux"
+              data-category-label="UI/UX Design"
+              data-title="Desain Website Persediaan Barang"
+              data-cover="./images/portfolios/porto12/porto12.png"
+              data-tags="Figma,Web UI,BNSP Project"
+              data-link="https://www.figma.com/proto/aJcMt1AhHTBddyKcVcnL7r/JWP?node-id=2009-111&t=AAHIvwHPdL0SG9Th-1"
+              data-link-label="Buka Figma Prototype"
+              data-description="Desain antarmuka website persediaan barang pada proyek pelatihan BNSP Junior Web Programmer untuk mempermudah pengembang membangun sistem pengelolaan stok produk toko secara rapi dan terstruktur."
+              data-gallery="./images/portfolios/porto12/isi_porto12.png,./images/portfolios/porto12/isi_porto12_1.png,./images/portfolios/porto12/isi_porto12_2.png,./images/portfolios/porto12/isi_porto12_3.png"
+            >
+              <div class="portfolio-cover">
+                <img
+                  src="./images/portfolios/porto12/porto12.png"
+                  alt="Desain Website Persediaan Barang"
+                  loading="lazy"
+                />
+                <span class="gallery-pill">5 Foto</span>
+                <div class="portfolio-overlay">
+                  <button type="button" class="overlay-btn overlay-btn-primary js-open-modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <span>Detail &amp; Galeri</span>
+                  </button>
+                  <a
+                    href="https://www.figma.com/proto/aJcMt1AhHTBddyKcVcnL7r/JWP?node-id=2009-111&t=AAHIvwHPdL0SG9Th-1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="overlay-btn"
+                  >
+                    <span>Figma</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  </a>
+                </div>
+              </div>
+              <div class="portfolio-info">
+                <div class="portfolio-meta">
+                  <span class="portfolio-cat">UI/UX Design</span>
+                  <a
+                    href="https://www.figma.com/proto/aJcMt1AhHTBddyKcVcnL7r/JWP?node-id=2009-111&t=AAHIvwHPdL0SG9Th-1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="portfolio-ext"
+                    aria-label="Figma Prototype Website Persediaan Barang"
+                    title="Buka Figma Prototype"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                  </a>
+                </div>
+                <h3 class="portfolio-title">
+                  Desain Website Persediaan Barang
+                </h3>
+                <p class="portfolio-desc">
+                  Rancangan UI/UX website pengelolaan stok produk toko untuk
+                  mempermudah implementasi pengembangan pada proyek BNSP.
+                </p>
+                <div class="portfolio-footer">
+                  <div class="portfolio-tags">
+                    <span>Figma</span>
+                    <span>Web UI</span>
+                  </div>
+                  <button type="button" class="card-detail-link js-open-modal">
+                    Lihat Detail &rarr;
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills, Education & Certifications -->
+      <section id="skills" class="section section-alt">
+        <div class="main-container">
+          <div class="section-header reveal">
+            <span class="pre-title">03 / Learning Path</span>
+            <h2 class="section-title">Skills, Education &amp; Certifications</h2>
+          </div>
+
+          <div class="skills-layout">
+            <!-- Left: Timeline -->
+            <div class="timeline-col reveal">
+              <h3 class="subsection-title">Pendidikan &amp; Sertifikasi</h3>
+
+              <div class="timeline">
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-content">
+                    <span class="timeline-year">2022 – 2026</span>
+                    <h4>Universitas Gunadarma</h4>
+                    <p class="timeline-role">
+                      S1 Teknik Informatika · <strong>IPK 3.79 / 4.00</strong>
+                    </p>
+                    <p class="timeline-note">
+                      Mata kuliah relevan: Pemrograman Web, Interaksi Manusia
+                      dan Komputer, Sistem Basis Data. Kursus kampus:
+                      Fundamental Web Programming, Go, C#, &amp; Networking.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-content">
+                    <span class="timeline-year">2026</span>
+                    <h4>BNSP — Junior Web Programmer</h4>
+                    <p class="timeline-role">Sertifikasi Kompetensi Nasional</p>
+                    <p class="timeline-note">
+                      Kompetensi struktur data, implementasi user interface,
+                      pemrograman terstruktur, penggunaan library/komponen,
+                      dokumentasi kode, dan debugging.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-content">
+                    <span class="timeline-year">2026</span>
+                    <h4>BBPVP Semarang</h4>
+                    <p class="timeline-role">
+                      Transformasi Digital melalui Penerapan Teknologi AI
+                    </p>
+                    <p class="timeline-note">
+                      Pelatihan konsep transformasi digital serta penerapan AI
+                      untuk mendukung produktivitas dan efisiensi kerja.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-content">
+                    <span class="timeline-year">2024</span>
+                    <h4>Dicoding &amp; RevoU</h4>
+                    <p class="timeline-role">
+                      Belajar Dasar Pemrograman Web · Software Engineering
+                    </p>
+                    <p class="timeline-note">
+                      Membangun proyek akhir Website Informasi Kota Bandung
+                      (Dicoding) serta kalkulator bangun datar responsif (RevoU).
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Categorized Tech Stack -->
+            <div class="stack-col reveal">
+              <h3 class="subsection-title">Tech Stack &amp; Tools</h3>
+              <p class="stack-intro">
+                Selama perkuliahan dan sertifikasi, saya aktif mengembangkan
+                kemampuan di bidang pengembangan web, desain UI/UX, serta
+                analisis data menggunakan SQL dan Power BI untuk menghasilkan
+                insight yang bermanfaat.
+              </p>
+
+              <div class="stack-groups">
+                <div class="stack-card">
+                  <div class="stack-card-head">
+                    <span class="stack-label">Front-End &amp; UI/UX</span>
+                  </div>
+                  <div class="skill-pills">
+                    <span class="skill-pill">HTML5</span>
+                    <span class="skill-pill">CSS3</span>
+                    <span class="skill-pill">JavaScript</span>
+                    <span class="skill-pill">React JS</span>
+                    <span class="skill-pill">Tailwind CSS</span>
+                    <span class="skill-pill">Bootstrap</span>
+                    <span class="skill-pill">Figma</span>
+                  </div>
+                </div>
+
+                <div class="stack-card">
+                  <div class="stack-card-head">
+                    <span class="stack-label">Back-End &amp; Programming</span>
+                  </div>
+                  <div class="skill-pills">
+                    <span class="skill-pill">PHP</span>
+                    <span class="skill-pill">Laravel</span>
+                    <span class="skill-pill">CodeIgniter 3</span>
+                    <span class="skill-pill">Golang</span>
+                    <span class="skill-pill">C#</span>
+                  </div>
+                </div>
+
+                <div class="stack-card">
+                  <div class="stack-card-head">
+                    <span class="stack-label">Data, Database &amp; Tools</span>
+                  </div>
+                  <div class="skill-pills">
+                    <span class="skill-pill">PostgreSQL</span>
+                    <span class="skill-pill">MySQL</span>
+                    <span class="skill-pill">Power BI</span>
+                    <span class="skill-pill">Data Visualization</span>
+                    <span class="skill-pill">XAMPP</span>
+                    <span class="skill-pill">VS Code</span>
+                    <span class="skill-pill">Git &amp; GitHub</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="section">
+        <div class="main-container">
+          <div class="section-header reveal">
+            <span class="pre-title">04 / Contact</span>
+            <h2 class="section-title">Mari Berkolaborasi</h2>
+            <p class="section-subtitle">
+              Terbuka untuk peluang kerja full-time, magang, maupun proyek
+              freelance di bidang Web Development, UI/UX Design, dan Data
+              Analysis.
             </p>
           </div>
 
-          <div class="service">
-            <div class="service-icon">
-              <svg
-                width="24"
-                height="24"
-                xmlns="http://www.w3.org/2000/svg"
-                fill-rule="evenodd"
-                clip-rule="evenodd"
+          <div class="contact-layout">
+            <div class="contact-info reveal">
+              <div class="contact-card">
+                <div class="contact-item">
+                  <div class="contact-item-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  </div>
+                  <div class="contact-item-detail">
+                    <h4>Alamat</h4>
+                    <p>JL. Mandor Dami, Depok</p>
+                  </div>
+                </div>
+
+                <div class="contact-item">
+                  <div class="contact-item-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  </div>
+                  <div class="contact-item-detail">
+                    <h4>Telepon / WhatsApp</h4>
+                    <a
+                      href="https://wa.me/6281381503039"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="contact-link"
+                    >
+                      +62 813-8150-3039
+                    </a>
+                  </div>
+                </div>
+
+                <div class="contact-item">
+                  <div class="contact-item-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  </div>
+                  <div class="contact-item-detail">
+                    <h4>Email</h4>
+                    <div class="email-row">
+                      <a
+                        href="mailto:mahatirfebriansyah02@gmail.com"
+                        class="contact-link"
+                      >
+                        mahatirfebriansyah02@gmail.com
+                      </a>
+                      <button
+                        type="button"
+                        class="copy-btn"
+                        id="copyEmailBtn"
+                        data-copy="mahatirfebriansyah02@gmail.com"
+                        aria-label="Salin alamat email"
+                        title="Salin email"
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                        <span>Salin</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="contact-socials">
+                  <span class="contact-socials-label">Temukan saya di</span>
+                  <div class="social-links">
+                    <a
+                      href="https://github.com/MahatirFebriansyah"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="social-btn"
+                      aria-label="GitHub Mahatir Febriansyah"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    </a>
+                    <a
+                      href="https://www.linkedin.com/in/mahatir-febriansyah-0aa3bb349?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="social-btn"
+                      aria-label="LinkedIn Mahatir Febriansyah"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z"/></svg>
+                    </a>
+                    <a
+                      href="https://www.instagram.com/mahatir_18?igsh=MXBpcmpyeXk3cjN6aQ=="
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="social-btn"
+                      aria-label="Instagram Mahatir Febriansyah"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-form-wrap reveal">
+              <form
+                action="https://formspree.io/f/xwpbddyy"
+                method="POST"
+                class="contact-form"
+                id="contactForm"
               >
-                <path
-                  d="M3 3h2v18H3V3zm6 6h2v12H9V9zm6-4h2v16h-2V5zm6 8h2v8h-2v-8z"
-                />
-              </svg>
-            </div>
-            <h4>Data Analyst</h4>
-            <p>
-              Mengolah data menjadi insight yang bermakna melalui analisis dan visualisasi, guna mendukung pengambilan keputusan berbasis data.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section id="portfolios">
-      <div class="portfolios main-container">
-        <h3 class="pre-title">My Works</h3>
-        <h1 class="section-title">Featured Portfolios</h1>
-
-        <div class="grid-3">
-          <div class="portfolio">
-            <div class="portfolio-cover">
-              <img src="./images/portfolios/porto9/porto9.png" alt="Portfolio 1" />
-            </div>
-            <div class="portfolio-info">
-              <div class="portfolio-title">
-                <h4>Website Internal Surat Menyurat Kelurahan Cipedak</h4>
-                <a
-                  href="https://github.com/MahatirFebriansyah/kelurahan/"
-                  class="portfolio-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      d="M6 17c2.269-9.881 11-11.667 11-11.667v-3.333l7 6.637-7 6.696v-3.333s-6.17-.171-11 5zm12 .145v2.855h-16v-12h6.598c.768-.787 1.561-1.449 2.339-2h-10.937v16h20v-6.769l-2 1.914z"
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="name">Nama</label>
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      placeholder="Nama lengkap Anda"
+                      required
                     />
-                  </svg>
-                </a>
-              </div>
-              <div class="portfolio-tags">
-                <div>PHP</div>
-                <div>CSS</div>
-                <div>JavaScript</div>
-                <div>MySQL</div>
-              </div>
-              <p>
-                Membangun sistem internal surat menyurat Kelurahan Cipedak dengan fitur pengelolaan disposisi surat masuk dan keluar serta rekapitulasi data untuk meningkatkan efisiensi administrasi.
-              </p>
-              <button 
-                class="btn-detail" 
-                onclick="openModal(this)"
-                data-title="Website Internal Surat Menyurat Kelurahan Cipedak"
-                data-cover="./images/portfolios/porto9/porto9.png"
-                data-description="Membangun sistem internal surat menyurat Kelurahan Cipedak dengan fitur pengelolaan disposisi surat masuk dan keluar serta rekapitulasi data untuk meningkatkan efisiensi administrasi."
-                data-gallery="./images/portfolios/porto9/isi_porto9.png, ./images/portfolios/porto9/isi_porto9_2.png, ./images/portfolios/porto9/isi_porto9_3.png, ./images/portfolios/porto9/isi_porto9_4.png, ./images/portfolios/porto9/isi_porto9_5.png"
-              >Detail</button>
-            </div>
-          </div>
-
-          <div class="portfolio">
-            <div class="portfolio-cover">
-              <img src="./images/portfolios/porto14/porto14.png" alt="Portfolio 14" />
-            </div>
-            <div class="portfolio-info">
-              <div class="portfolio-title">
-                <h4>Website Presensi Sekolah</h4>
-                <a
-                  href="#"
-                  class="portfolio-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      d="M6 17c2.269-9.881 11-11.667 11-11.667v-3.333l7 6.637-7 6.696v-3.333s-6.17-.171-11 5zm12 .145v2.855h-16v-12h6.598c.768-.787 1.561-1.449 2.339-2h-10.937v16h20v-6.769l-2 1.914z"
+                  </div>
+                  <div class="form-group">
+                    <label for="email">Email</label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      placeholder="nama@email.com"
+                      required
                     />
-                  </svg>
-                </a>
-              </div>
-              <div class="portfolio-tags">
-                <div>PHP</div>
-                <div>CSS</div>
-                <div>JavaScript</div>
-                <div>MySQL</div>
-              </div>
-              <p>
-                Membangun website presensi sekolah SMP Yaspen Tugu Ibu 1 Depok yang digunakan untuk mengelola data siswa serta monitoring ketika presensi sedang berlangsung.
-              </p>
-              <button 
-                class="btn-detail" 
-                onclick="openModal(this)"
-                data-title="Website Presensi Sekolah SMP Yaspen Tugu Ibu 1 Depok"
-                data-cover="./images/portfolios/porto14/porto14.png"
-                data-description="Membangun website presensi sekolah SMP Yaspen Tugu Ibu 1 Depok yang digunakan untuk mengelola data siswa serta monitoring ketika presensi sedang berlangsung."
-                data-gallery="./images/portfolios/porto14/isi_porto14.png, ./images/portfolios/porto14/isi_porto14_1.png, ./images/portfolios/porto14/isi_porto14_2.png, ./images/portfolios/porto14/isi_porto14_3.png"
-              >Detail</button>
-            </div>
-          </div>
+                  </div>
+                </div>
 
-          <div class="portfolio">
-            <div class="portfolio-cover">
-              <img src="./images/portfolios/porto13/porto13.png" alt="Portfolio 13" />
-            </div>
-            <div class="portfolio-info">
-              <div class="portfolio-title">
-                <h4>Website Inventory Cafe</h4>
-                <a
-                  href="#"
-                  class="portfolio-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      d="M6 17c2.269-9.881 11-11.667 11-11.667v-3.333l7 6.637-7 6.696v-3.333s-6.17-.171-11 5zm12 .145v2.855h-16v-12h6.598c.768-.787 1.561-1.449 2.339-2h-10.937v16h20v-6.769l-2 1.914z"
-                    />
-                  </svg>
-                </a>
-              </div>
-              <div class="portfolio-tags">
-                <div>PHP</div>
-                <div>CodeIgniter 3</div>
-                <div>MySQL</div>
-              </div>
-              <p>
-                Membangun website inventory sebuah cafe yang digunakan untuk mengelola data barang atau dataa produk pada cafe tersebut.
-              </p>
-              <button 
-                class="btn-detail" 
-                onclick="openModal(this)"
-                data-title="Website Inventory Cafe"
-                data-cover="./images/portfolios/porto13/porto13.png"
-                data-description="Membangun website inventory sebuah cafe yang digunakan untuk mengelola data barang atau dataa produk pada cafe tersebut."
-                data-gallery="./images/portfolios/porto13/isi_porto13.png, ./images/portfolios/porto13/isi_porto13_1.png, ./images/portfolios/porto13/isi_porto13_2.png"
-              >Detail</button>
-            </div>
-          </div>
+                <div class="form-group">
+                  <label for="message">Pesan</label>
+                  <textarea
+                    name="message"
+                    id="message"
+                    rows="6"
+                    placeholder="Ceritakan tentang proyek atau peluang yang ingin didiskusikan..."
+                    required
+                  ></textarea>
+                </div>
 
-          <div class="portfolio">
-            <div class="portfolio-cover">
-              <img src="./images/portfolios/porto4/porto4.png" alt="Portfolio 2" />
-            </div>
-            <div class="portfolio-info">
-              <div class="portfolio-title">
-                <h4>Website Menu Cafe</h4>
-                <a
-                  href="https://mahatirfebriansyah.github.io/senjacafe/"
-                  class="portfolio-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      d="M6 17c2.269-9.881 11-11.667 11-11.667v-3.333l7 6.637-7 6.696v-3.333s-6.17-.171-11 5zm12 .145v2.855h-16v-12h6.598c.768-.787 1.561-1.449 2.339-2h-10.937v16h20v-6.769l-2 1.914z"
-                    />
-                  </svg>
-                </a>
-              </div>
-              <div class="portfolio-tags">
-                <div>HTML</div>
-                <div>CSS</div>
-              </div>
-              <p>
-                Membangun website cafe yang menyajikan menu makanan dan minuman serta informasi tempat secara terstruktur untuk meningkatkan pengalaman pengguna dalam memperoleh informasi.
-              </p>
-              <button 
-                class="btn-detail" 
-                onclick="openModal(this)"
-                data-title="Website Menu Cafe"
-                data-cover="./images/portfolios/porto4/porto4.png"
-                data-description="Membangun website cafe yang menyajikan menu makanan dan minuman serta informasi tempat secara terstruktur untuk meningkatkan pengalaman pengguna dalam memperoleh informasi."
-                data-gallery="./images/portfolios/porto4/isi_porto4.png, ./images/portfolios/porto4/isi_porto4_1.png, ./images/portfolios/porto4/isi_porto4_2.png, ./images/portfolios/porto4/isi_porto4_3.png"
-              >Detail</button>
-            </div>
-          </div>
-
-          <div class="portfolio">
-            <div class="portfolio-cover">
-              <img src="./images/portfolios/porto5/porto5.png" alt="Portfolio 3" />
-            </div>
-            <div class="portfolio-info">
-              <div class="portfolio-title">
-                <h4>Website Profile Company</h4>
-                <a
-                  href="https://mahatirfebriansyah.github.io/CompanyProfile.github.io/"
-                  class="portfolio-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      d="M6 17c2.269-9.881 11-11.667 11-11.667v-3.333l7 6.637-7 6.696v-3.333s-6.17-.171-11 5zm12 .145v2.855h-16v-12h6.598c.768-.787 1.561-1.449 2.339-2h-10.937v16h20v-6.769l-2 1.914z"
-                    />
-                  </svg>
-                </a>
-              </div>
-              <div class="portfolio-tags">
-                <div>HTML</div>
-                <div>CSS</div>
-                <div>Bootstrap</div>
-              </div>
-              <p>
-                Mengembangkan website company profile yang responsif untuk menampilkan informasi perusahaan serta layanan yang disediakan secara profesional dan mudah diakses oleh pengguna.
-              </p>
-              <button 
-                class="btn-detail" 
-                onclick="openModal(this)"
-                data-title="Website Profile Company"
-                data-cover="./images/portfolios/porto5/porto5.png"
-                data-description="Mengembangkan website company profile yang responsif untuk menampilkan informasi perusahaan serta layanan yang disediakan secara profesional dan mudah diakses oleh pengguna."
-                data-gallery="./images/portfolios/porto5/isi_porto5.png, ./images/portfolios/porto5/isi_porto5_1.png"
-              >Detail</button>
-            </div>
-          </div>
-
-          <div class="portfolio">
-            <div class="portfolio-cover">
-              <img src="./images/portfolios/porto6/porto6.png" alt="Portfolio 4" />
-            </div>
-            <div class="portfolio-info">
-              <div class="portfolio-title">
-                <h4>Website Dashboard</h4>
-                <a
-                  href="https://github.com/MahatirFebriansyah/CRUD"
-                  class="portfolio-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      d="M6 17c2.269-9.881 11-11.667 11-11.667v-3.333l7 6.637-7 6.696v-3.333s-6.17-.171-11 5zm12 .145v2.855h-16v-12h6.598c.768-.787 1.561-1.449 2.339-2h-10.937v16h20v-6.769l-2 1.914z"
-                    />
-                  </svg>
-                </a>
-              </div>
-              <div class="portfolio-tags">
-                <div>Laravel</div>
-              </div>
-              <p>
-                Membangung website persediaan barang rumah sakit yang menampilkan informasi ketersediaan alat medis serta dilengkapi fitur CRUD untuk pengelolaan data secara efisien.
-              </p>
-              <button 
-                class="btn-detail" 
-                onclick="openModal(this)"
-                data-title="Website Dashboard Rumah Sakit"
-                data-cover="./images/portfolios/porto6/porto6.png"
-                data-description="Membangung website dashboard rumah sakit yang menampilkan informasi ketersediaan alat medis serta dilengkapi fitur CRUD untuk pengelolaan data secara efisien."
-                data-gallery="./images/portfolios/porto6/isi_porto6.png, ./images/portfolios/porto6/isi_porto6_1.png, ./images/portfolios/porto6/isi_porto6_2.png"
-              >Detail</button>
-            </div>
-          </div>
-
-          <div class="portfolio">
-            <div class="portfolio-cover">
-              <img src="./images/portfolios/porto7/porto7.png" alt="Portfolio 5" />
-            </div>
-            <div class="portfolio-info">
-              <div class="portfolio-title">
-                <h4>Website Profile Kota Bandung</h4>
-                <a
-                  href=""
-                  class="portfolio-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      d="M6 17c2.269-9.881 11-11.667 11-11.667v-3.333l7 6.637-7 6.696v-3.333s-6.17-.171-11 5zm12 .145v2.855h-16v-12h6.598c.768-.787 1.561-1.449 2.339-2h-10.937v16h20v-6.769l-2 1.914z"
-                    />
-                  </svg>
-                </a>
-              </div>
-              <div class="portfolio-tags">
-                <div>HTML</div>
-                <div>CSS</div>
-                <div>JavaScript</div>
-              </div>
-              <p>
-                Membangun website statis bertema profil Kota Bandung yang menyajikan informasi sejarah, geografis, dan destinasi wisata secara terstruktur guna memudahkan pengguna dalam memperoleh informasi.
-              </p>
-              <button 
-                class="btn-detail" 
-                onclick="openModal(this)"
-                data-title="Website Profile Kota Bandung"
-                data-cover="./images/portfolios/porto7/porto7.png"
-                data-description="Membangun website statis bertema profil Kota Bandung yang menyajikan informasi sejarah, geografis, dan destinasi wisata secara terstruktur guna memudahkan pengguna dalam memperoleh informasi."
-                data-gallery="./images/portfolios/porto7/isi_porto7.png, ./images/portfolios/porto7/isi_porto7_1.png"
-              >Detail</button>
-            </div>
-          </div>
-
-          <div class="portfolio">
-            <div class="portfolio-cover">
-              <img src="./images/portfolios/porto8/porto8.png" alt="Portfolio 6" />
-            </div>
-            <div class="portfolio-info">
-              <div class="portfolio-title">
-                <h4>Website Penjualan</h4>
-                <a
-                  href=""
-                  class="portfolio-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      d="M6 17c2.269-9.881 11-11.667 11-11.667v-3.333l7 6.637-7 6.696v-3.333s-6.17-.171-11 5zm12 .145v2.855h-16v-12h6.598c.768-.787 1.561-1.449 2.339-2h-10.937v16h20v-6.769l-2 1.914z"
-                    />
-                  </svg>
-                </a>
-              </div>
-              <div class="portfolio-tags">
-                <div>HTML</div>
-                <div>CSS</div>
-                <div>JavaScript</div>
-              </div>
-              <p>
-                Membangun website penjualan produk yang menyajikan informasi toko dan katalog produk secara terstruktur, serta menyediakan integrasi pemesanan melalui WhatsApp untuk meningkatkan kemudahan transaksi pelanggan.
-              </p>
-              <button 
-                class="btn-detail" 
-                onclick="openModal(this)"
-                data-title="Website Penjualan Produk"
-                data-cover="./images/portfolios/porto8/porto8.png"
-                data-description="Membangun website penjualan produk yang menyajikan informasi toko dan katalog produk secara terstruktur, serta menyediakan integrasi pemesanan melalui WhatsApp untuk meningkatkan kemudahan transaksi pelanggan."
-                data-gallery="./images/portfolios/porto8/isi_porto8.png, ./images/portfolios/porto8/isi_porto8_1.png"
-              >Detail</button>
-            </div>
-          </div>
-
-          <div class="portfolio">
-            <div class="portfolio-cover">
-              <img src="./images/portfolios/porto1/porto.png" alt="Portfolio 7" />
-            </div>
-            <div class="portfolio-info">
-              <div class="portfolio-title">
-                <h4>Desain Aplikasi Transportasi</h4>
-                <a
-                  href="https://www.figma.com/proto/mpHWoltkHRxMmXA3URW5ep/ujianIMK?node-id=52-3&t=T38jfOYydpTmXlVv-1"
-                  class="portfolio-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      d="M6 17c2.269-9.881 11-11.667 11-11.667v-3.333l7 6.637-7 6.696v-3.333s-6.17-.171-11 5zm12 .145v2.855h-16v-12h6.598c.768-.787 1.561-1.449 2.339-2h-10.937v16h20v-6.769l-2 1.914z"
-                    />
-                  </svg>
-                </a>
-              </div>
-              <div class="portfolio-tags">
-                <div>Figma</div>
-              </div>
-              <p>
-                Aplikasi AO Shuttle adalah platform digital yang dirancang untuk mempermudah pengguna dalam memesan layanan transportasi shuttle secara praktis dan efisien.
-              </p>
-              <button 
-                class="btn-detail" 
-                onclick="openModal(this)"
-                data-title="Desain Aplikasi Transportasi (AO Shuttle)"
-                data-cover="./images/portfolios/porto1/porto.png"
-                data-description="Aplikasi AO Shuttle adalah platform digital yang dirancang untuk mempermudah pengguna dalam memesan layanan transportasi shuttle secara praktis dan efisien. Dengan aplikasi ini, pengguna dapat memilih rute perjalanan yang tersedia, menentukan jadwal keberangkatan, serta memesan kursi secara langsung melalui perangkat mereka."
-                data-gallery="./images/portfolios/porto1/isi_porto1.png, ./images/portfolios/porto1/isi_porto1_1.png, ./images/portfolios/porto1/isi_porto1_2.png"
-              >Detail</button>
-            </div>
-          </div>
-
-          <div class="portfolio">
-            <div class="portfolio-cover">
-              <img src="./images/portfolios/porto2/porto2.png" alt="Portfolio 8" />
-            </div>
-            <div class="portfolio-info">
-              <div class="portfolio-title">
-                <h4>Desain Aplikasi Sosmed</h4>
-                <a
-                  href="https://www.figma.com/proto/q1RDJbSmCYTF6DQIZkRg8G/Untitled?node-id=0-1&t=LhSKn0w6OhjiREQw-1"
-                  class="portfolio-link"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      d="M6 17c2.269-9.881 11-11.667 11-11.667v-3.333l7 6.637-7 6.696v-3.333s-6.17-.171-11 5zm12 .145v2.855h-16v-12h6.598c.768-.787 1.561-1.449 2.339-2h-10.937v16h20v-6.769l-2 1.914z"
-                    />
-                  </svg>
-                </a>
-              </div>
-              <div class="portfolio-tags">
-                <div>Figma</div>
-              </div>
-              <p>
-                Proyek ini merupakan inisiatif desain ulang aplikasi Instagram yang bertujuan untuk menghadirkan antarmuka yang lebih modern, bersih, dan mudah digunakan.
-              </p>
-              <button 
-                class="btn-detail" 
-                onclick="openModal(this)"
-                data-title="Desain Aplikasi Sosmed"
-                data-cover="./images/portfolios/porto2/porto2.png"
-                data-description="Proyek ini merupakan inisiatif desain ulang aplikasi Instagram yang bertujuan untuk menghadirkan antarmuka yang lebih modern, bersih, dan mudah digunakan. Melalui pendekatan desain yang berfokus pada kenyamanan pengguna (user-centered design)."
-                data-gallery="./images/portfolios/porto2/isi_porto2.png"
-              >Detail</button>
-            </div>
-          </div>
-
-          <div class="portfolio">
-            <div class="portfolio-cover">
-              <img src="./images/portfolios/porto3/porto3.png" alt="Portfolio 9" />
-            </div>
-            <div class="portfolio-info">
-              <div class="portfolio-title">
-                <h4>Desain Aplikasi SoundHub</h4>
-                <a
-                  href="https://www.figma.com/proto/ZVco0e41zZQDQjhHxZjLNt/IMK-vclass?node-id=18-2&t=nC8Ld2iNBu8RuOPo-1"
-                  class="portfolio-link"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      d="M6 17c2.269-9.881 11-11.667 11-11.667v-3.333l7 6.637-7 6.696v-3.333s-6.17-.171-11 5zm12 .145v2.855h-16v-12h6.598c.768-.787 1.561-1.449 2.339-2h-10.937v16h20v-6.769l-2 1.914z"
-                    />
-                  </svg>
-                </a>
-              </div>
-              <div class="portfolio-tags">
-                <div>Figma</div>
-              </div>
-              <p>
-                SoundHub adalah platform digital yang memungkinkan pembeli tiket konser secara online tanpa harus mengantri di lokasi konser.
-              </p>
-              <button 
-                class="btn-detail" 
-                onclick="openModal(this)"
-                data-title="Desain Aplikasi SoundHub"
-                data-cover="./images/portfolios/porto3/porto3.png"
-                data-description="SoundHub adalah platform digital yang memungkinkan pembeli tiket konser secara online tanpa harus mengantri di lokasi konser. Aplikasi ini memiliki banyak fitur unggulan termasuk rincian acara, fitur cari, hingga riwayat tiket."
-                data-gallery="./images/portfolios/soundhub-1.png, ./images/portfolios/soundhub-2.png"
-              >Detail</button>
-            </div>
-          </div>
-
-          <div class="portfolio">
-            <div class="portfolio-cover">
-              <img src="./images/portfolios/porto11/porto11.png" alt="Portfolio 11" />
-            </div>
-            <div class="portfolio-info">
-              <div class="portfolio-title">
-                <h4>Desain Website Chatbot JawsAI</h4>
-                <a
-                  href="https://www.figma.com/proto/ZVco0e41zZQDQjhHxZjLNt/IMK-vclass?node-id=0-1&t=iDkl4KfStaRxqLS2-1"
-                  class="portfolio-link"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      d="M6 17c2.269-9.881 11-11.667 11-11.667v-3.333l7 6.637-7 6.696v-3.333s-6.17-.171-11 5zm12 .145v2.855h-16v-12h6.598c.768-.787 1.561-1.449 2.339-2h-10.937v16h20v-6.769l-2 1.914z"
-                    />
-                  </svg>
-                </a>
-              </div>
-              <div class="portfolio-tags">
-                <div>Figma</div>
-              </div>
-              <p>
-                JawsAI adalah website chatbot berbasis AI yang digunakan untuk memberikan informasi mengenai syarat-syarat pendidikan luar negri dan dalam negri.
-              </p>
-              <button 
-                class="btn-detail" 
-                onclick="openModal(this)"
-                data-title="Desain Website Chatbot JawsAI"
-                data-cover="./images/portfolios/porto11/porto11.png"
-                data-description="JawsAI adalah website chatbot berbasis AI yang digunakan untuk memberikan informasi mengenai syarat-syarat pendidikan luar negri dan dalam negri."
-                data-gallery="./images/portfolios/porto11/isi_porto11.png, ./images/portfolios/porto11/isi_porto11_1.png, ./images/portfolios/porto11/isi_porto11_2.png"
-              >Detail</button>
-            </div>
-          </div>
-
-          <div class="portfolio">
-            <div class="portfolio-cover">
-              <img src="./images/portfolios/porto12/porto12.png" alt="Portfolio 12" />
-            </div>
-            <div class="portfolio-info">
-              <div class="portfolio-title">
-                <h4>Desain Website Persediaan Barang</h4>
-                <a
-                  href="https://www.figma.com/proto/aJcMt1AhHTBddyKcVcnL7r/JWP?node-id=2009-111&t=AAHIvwHPdL0SG9Th-1"
-                  class="portfolio-link"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      d="M6 17c2.269-9.881 11-11.667 11-11.667v-3.333l7 6.637-7 6.696v-3.333s-6.17-.171-11 5zm12 .145v2.855h-16v-12h6.598c.768-.787 1.561-1.449 2.339-2h-10.937v16h20v-6.769l-2 1.914z"
-                    />
-                  </svg>
-                </a>
-              </div>
-              <div class="portfolio-tags">
-                <div>Figma</div>
-              </div>
-              <p>
-                Desain persediaan barang ini digunakan untuk mempermudah pengembang website untuk membuatnya, website tersebut digunakan untuk mengelola produk barang pada toko tersebut.
-              </p>
-              <button 
-                class="btn-detail" 
-                onclick="openModal(this)"
-                data-title="Desain Website Persediaan Barang"
-                data-cover="./images/portfolios/porto12/porto12.png"
-                data-description="Desain persediaan barang ini digunakan untuk mempermudah pengembang website untuk membuatnya, website tersebut digunakan untuk mengelola produk barang pada toko tersebut."
-                data-gallery="./images/portfolios/porto12/isi_porto12.png, ./images/portfolios/porto12/isi_porto12_1.png, ./images/portfolios/porto12/isi_porto12_2.png, ./images/portfolios/porto12/isi_porto12_3.png"
-              >Detail</button>
-            </div>
-          </div>
-
-          <div class="portfolio">
-            <div class="portfolio-cover">
-              <img src="./images/portfolios/porto10/porto10.png" alt="Portfolio 10" />
-            </div>
-            <div class="portfolio-info">
-              <div class="portfolio-title">
-                <h4>E-Commerce Dashboard</h4>
-                <a
-                  href="https://www.figma.com/proto/ZVco0e41zZQDQjhHxZjLNt/IMK-vclass?node-id=18-2&t=nC8Ld2iNBu8RuOPo-1"
-                  class="portfolio-link"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      d="M6 17c2.269-9.881 11-11.667 11-11.667v-3.333l7 6.637-7 6.696v-3.333s-6.17-.171-11 5zm12 .145v2.855h-16v-12h6.598c.768-.787 1.561-1.449 2.339-2h-10.937v16h20v-6.769l-2 1.914z"
-                    />
-                  </svg>
-                </a>
-              </div>
-              <div class="portfolio-tags">
-                <div>PostgreSQL</div>
-                <div>Power BI</div>
-              </div>
-              <p>
-                Mengolah dataset e-commerce menggunakan PostgreSQL dan membuat dashboard interaktif di Power BI untuk analisis revenue, customer behavior, dan tren penjualan.
-              </p>
-              <button 
-                class="btn-detail" 
-                onclick="openModal(this)"
-                data-title="E-Commerce Dashboard"
-                data-cover="./images/portfolios/porto10/porto10.png"
-                data-description="Mengolah dataset e-commerce menggunakan PostgreSQL dan membuat dashboard interaktif di Power BI untuk analisis revenue, customer behavior, dan tren penjualan."
-              >Detail</button>
+                <button type="submit" class="btn btn-primary btn-full btn-submit">
+                  <span>Kirim Pesan</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                </button>
+              </form>
             </div>
           </div>
         </div>
-      </div>
-    </section>
-    <section id="skills">
-      <div class="skills main-container">
-        <h3 class="pre-title">Learning Path</h3>
-        <h1 class="section-title">Skills & Education</h1>
+      </section>
+    </main>
 
-        <div class="skills-grid">
-          <div class="skills-left">
-            <div class="education">
-              <div class="line">
-                <div></div>
-              </div>
-              <div class="education-info">
-                <h4 class="education-title">Universitas Gunadarma</h4>
-                <p>S1 - Informatika</p>
-                <h4 class="education-years">2022 - 2026</h4>
-              </div>
-            </div>
-          </div>
-
-          <div class="skills-right">
-            <p>
-              Selama menjalankan perkuliahan, saya aktif mengembangkan kemampuan di bidang pengembangan web serta analisis data. Saya mempelajari berbagai teknologi seperti HTML, PHP, JavaScript, dan framework terkait, serta mengolah data menggunakan SQL dan memvisualisasikannya dengan Power BI untuk menghasilkan insight yang berguna.
-            </p>
-
-            <div class="skills-list">
-              <ul>
-                <li>JavaScript</li>
-                <li>PHP</li>
-                <li>MySQL</li>
-                <li>XAMPP</li>
-                <li>PostgreSQL</li>
-              </ul>
-              <ul>
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>Laravel</li>
-                <li>Figma</li>
-                <li>Power BI</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section id="contact">
-      <div class="contact main-container">
-        <div class="contact-left">
-          <form
-            action="https://formspree.io/f/xwpbddyy"
-            method="POST"
-            class="contact-form"
-          >
-            <div>
-              <input type="text" placeholder="Name" name="name" />
-            </div>
-            <div>
-              <input type="email" placeholder="Email" name="email" />
-            </div>
-            <div>
-              <textarea
-                name="message"
-                id="message"
-                cols="30"
-                rows="10"
-                placeholder="Message"
-              ></textarea>
-            </div>
-            <div>
-              <button class="btn-submit">Send Message</button>
-            </div>
-          </form>
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="main-container footer-inner">
+        <div class="footer-brand">
+          <a href="#hero" class="logo">
+            <span class="logo-mark">MF</span>
+            <span class="logo-dot">.</span>
+          </a>
+          <p>&#169; 2026 Mahatir Febriansyah. All rights reserved.</p>
         </div>
 
-        <div class="contact-right">
-          <div class="contact-item">
-            <div class="contact-item-icon">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  d="M12 1c-3.148 0-6 2.553-6 5.702 0 3.148 2.602 6.907 6 12.298 3.398-5.391 6-9.15 6-12.298 0-3.149-2.851-5.702-6-5.702zm0 8c-1.105 0-2-.895-2-2s.895-2 2-2 2 .895 2 2-.895 2-2 2zm12 14h-24l4-8h3.135c.385.641.798 1.309 1.232 2h-3.131l-2 4h17.527l-2-4h-3.131c.435-.691.848-1.359 1.232-2h3.136l4 8z"
-                />
-              </svg>
-            </div>
-            <div class="contact-item-detail">
-              <h4>Address</h4>
-              <p>JL.Mandor Dami, Depok</p>
-            </div>
-          </div>
-
-          <div class="contact-item">
-            <div class="contact-item-icon">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  d="M20 22.621l-3.521-6.795c-.008.004-1.974.97-2.064 1.011-2.24 1.086-6.799-7.82-4.609-8.994l2.083-1.026-3.493-6.817-2.106 1.039c-7.202 3.755 4.233 25.982 11.6 22.615.121-.055 2.102-1.029 2.11-1.033z"
-                />
-              </svg>
-            </div>
-            <div class="contact-item-detail">
-              <h4>Phone</h4>
-              <p>+6281381503039</p>
-            </div>
-          </div>
-
-          <div class="contact-item">
-            <div class="contact-item-icon">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  d="M0 3v18h24v-18h-24zm21.518 2l-9.518 7.713-9.518-7.713h19.036zm-19.518 14v-11.817l10 8.104 10-8.104v11.817h-20z"
-                />
-              </svg>
-            </div>
-            <div class="contact-item-detail">
-              <h4>Email</h4>
-              <p>mahatirfebriansyah02@gmail.com</p>
-            </div>
-          </div>
+        <div class="footer-links">
+          <a href="#services">Layanan</a>
+          <a href="#portfolios">Portofolio</a>
+          <a href="#skills">Keahlian</a>
+          <a href="#contact">Kontak</a>
         </div>
-      </div>
-    </section>
-    <footer>
-      <div class="footer-icons">
-        <a
-          href="https://www.instagram.com/mahatir_18?igsh=MXBpcmpyeXk3cjN6aQ=="
+
+        <button
+          type="button"
+          class="back-to-top"
+          id="backToTop"
+          aria-label="Kembali ke atas"
+          title="Kembali ke atas"
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-          >
-            <path
-              d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
-            />
-          </svg>
-        </a>
-
-        <a
-          href="https://www.linkedin.com/in/mahatir-febriansyah-0aa3bb349?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-          >
-            <path
-              d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z"
-            />
-          </svg>
-        </a>
-
-        <a href="https://github.com/MahatirFebriansyah">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-          >
-            <path
-              d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
-            />
-          </svg>
-        </a>
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+        </button>
       </div>
-      <p>&#169; 2025 - Made by Mahatir Febriansyah</p>
     </footer>
-    <div id="portfolioModal" class="modal">
-      <div class="modal-content">
-        <span class="close-btn" onclick="closeModal()">&times;</span>
-        <h2 id="modalTitle">Judul Project</h2>
-        
-        <div class="modal-main-img">
-          <img id="modalCover" src="" alt="Main Preview" />
+
+    <!-- Project Detail & Gallery Modal -->
+    <div
+      class="modal-backdrop"
+      id="portfolioModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+      hidden
+    >
+      <div class="modal-dialog">
+        <button
+          type="button"
+          class="modal-close"
+          id="modalClose"
+          aria-label="Tutup detail proyek"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+
+        <div class="modal-media">
+          <img id="modalCover" src="" alt="Preview proyek" />
+
+          <button
+            type="button"
+            class="modal-nav-btn modal-prev"
+            id="modalPrev"
+            aria-label="Gambar sebelumnya"
+            hidden
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button
+            type="button"
+            class="modal-nav-btn modal-next"
+            id="modalNext"
+            aria-label="Gambar berikutnya"
+            hidden
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+
+          <span class="modal-counter" id="modalCounter" hidden>1 / 1</span>
         </div>
 
-        <div class="modal-description">
-          <h3>Detail Deskripsi</h3>
-          <p id="modalText"></p>
+        <div class="modal-thumbs-wrap" id="modalThumbsWrap" hidden>
+          <div class="modal-thumbs" id="modalThumbs"></div>
         </div>
 
-        <div class="modal-gallery">
-          <h3>Tampilan Fitur Lainnya</h3>
-          <div class="gallery-grid" id="modalGallery">
-            </div>
+        <div class="modal-body">
+          <span class="modal-cat" id="modalCategory"></span>
+          <h3 class="modal-title" id="modalTitle"></h3>
+          <div class="portfolio-tags modal-tags" id="modalTags"></div>
+          <p class="modal-desc" id="modalText"></p>
+
+          <div class="modal-actions">
+            <a
+              href="#"
+              id="modalLink"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+              hidden
+            >
+              <span id="modalLinkLabel">Buka Proyek</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </a>
+            <button type="button" class="btn btn-secondary" id="modalDismiss">
+              Tutup
+            </button>
+          </div>
         </div>
       </div>
     </div>
